@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand: #007aff; /* Apple Blue */
+  --color-brand-light: rgba(0, 122, 255, 0.1);
+  --color-accent: #00aaff;
+  --color-success-bg: rgba(0, 255, 128, 0.1);
+  --color-success-text: #00ff80;
+}
+
+@layer base {
+  body {
+    @apply text-white antialiased min-h-screen;
+    background: radial-gradient(circle at 50% 50%, #1a2a44 0%, #05070a 100%);
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl;
+}
+
+.btn-primary {
+  @apply bg-brand text-white font-bold py-4 px-8 rounded-2xl shadow-[0_10px_20px_rgba(0,122,255,0.3)] active:scale-95 hover:bg-brand/90 transition-all w-full text-center block;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-brand rounded-full transition-all duration-500 ease-out shadow-[0_0_15px_rgba(0,122,255,0.5)];
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-b from-white to-gray-400;
+}
+
+.status-dot {
+  @apply inline-block w-2.5 h-2.5 bg-[#00ff80] rounded-full mr-2;
+  box-shadow: 0 0 10px #00ff80;
+}
